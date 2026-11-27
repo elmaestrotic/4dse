@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Pruebas del validador
+        run: npm test
+      - name: El ejemplo mantiene la compuerta abierta
+        run: npm run validate:example
+      - name: Las plantillas vacías mantienen la compuerta cerrada
+        run: |
+          if node cli/bin/4dse.js validate templates/es > /dev/null; then
+            echo "Las plantillas sin llenar deberían cerrar la compuerta" && exit 1
+          fi

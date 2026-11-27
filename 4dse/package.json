@@ -1,0 +1,44 @@
+{
+  "name": "4dse",
+  "version": "0.1.0",
+  "description": "4D-SE · Four-Division Software Engineering — declare before you proceed. A simple methodology and validator for building software with AI agents.",
+  "keywords": [
+    "spec-driven-development",
+    "sdd",
+    "ai-agents",
+    "software-engineering",
+    "claude-code",
+    "cursor",
+    "copilot",
+    "bdd",
+    "methodology"
+  ],
+  "license": "MIT",
+  "author": "Alexander Narváez Berrío (https://github.com/elmaestrotic)",
+  "homepage": "https://github.com/elmaestrotic/4dse#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elmaestrotic/4dse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/elmaestrotic/4dse/issues"
+  },
+  "bin": {
+    "4dse": "cli/bin/4dse.js"
+  },
+  "main": "cli/lib/validate.js",
+  "files": [
+    "cli/",
+    "templates/",
+    "integrations/",
+    "MANIFESTO.md",
+    "README.es.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate:example": "node cli/bin/4dse.js validate examples/springboot-react/spec"
+  }
+}
